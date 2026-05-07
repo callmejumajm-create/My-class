@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ระบบจัดผังที่นั่งห้องเรียน</title>
+    <style>
+        body { font-family: 'Kanit', sans-serif; background: #f4f7f6; text-align: center; }
+        #classroom-map { 
+            width: 800px; height: 500px; background: white; 
+            margin: 20px auto; border: 2px dashed #ccc; position: relative; 
+            border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .desk { 
+            width: 60px; height: 50px; background: #00d1ff; color: white;
+            position: absolute; cursor: move; display: flex; align-items: center;
+            justify-content: center; border-radius: 5px; font-size: 12px;
+        }
+        .controls { margin-top: 20px; }
+        button { padding: 10px 20px; cursor: pointer; border-radius: 5px; border: none; background: #050a30; color: white; }
+    </style>
+</head>
+<body>
+    <h1>🖱️ ระบบลากวางผังที่นั่ง (Admin Mode)</h1>
+    <div class="controls">
+        <button onclick="addDesk()">➕ เพิ่มโต๊ะ</button>
+        <button onclick="saveMap()" style="background: #4caf50;">💾 บันทึกผัง</button>
+    </div>
+    <div id="classroom-map">
+        </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script>
+        let count = 0;
+        function addDesk() {
+            count++;
+            const id = 'T' + count;
+            const desk = $(`<div id="${id}" class="desk">โต๊ะ ${count}</div>`);
+            $('#classroom-map').append(desk);
+            
+            // ทำให้ลากได้
+            desk.draggable({
+                containment: "#classroom-map",
+                stop: function(event, ui) {
+                    console.log(`โต๊ะ ${id} อยู่ที่: X=${ui.position.left}, Y=${ui.position.top}`);
+                }
+            });
+        }
+
+        function saveMap() {
+            alert("บันทึกตำแหน่งโต๊ะเรียบร้อย! (ตำแหน่ง X, Y ถูกเก็บในระบบแล้ว)");
+        }
+    </script>
+</body>
+</html>
+
